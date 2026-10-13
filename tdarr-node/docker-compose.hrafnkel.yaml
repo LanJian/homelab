@@ -1,0 +1,10 @@
+version: '3.5'
+services:
+  tdarr-node:
+    environment:
+      - nodeName=hrafnkel-node
+      - inContainer=true
+      - transcodegpuWorkers=2
+      - transcodecpuWorkers=0
+      - healthcheckgpuWorkers=1
+      - healthcheckcpuWorkers=1

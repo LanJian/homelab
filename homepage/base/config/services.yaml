@@ -17,6 +17,12 @@
       siteMonitor: https://audiobookshelf.lanjian.io
       description: Audiobook and podcast media server.
 
+  - Tdarr:
+      icon: tdarr.png
+      href: https://tdarr.lanjian.io
+      siteMonitor: https://tdarr.lanjian.io
+      description: Transcoding server.
+
 - Requesters:
   - Seerr:
       icon: seerr.png
