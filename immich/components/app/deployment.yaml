@@ -30,8 +30,13 @@ spec:
           volumeMounts:
             - name: library
               mountPath: /data
+            - name: cache
+              mountPath: /cache
       volumes:
         - name: library
           hostPath:
             path: /media/black-library/photos
             type: Directory
+        - name: cache
+          persistentVolumeClaim:
+            claimName: server-cache-pvc
