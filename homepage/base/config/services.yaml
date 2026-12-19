@@ -23,6 +23,12 @@
       siteMonitor: https://tdarr.lanjian.io
       description: Transcoding server.
 
+  - Immich:
+      icon: immich.png
+      href: https://immich.lanjian.io
+      siteMonitor: https://immich.lanjian.io
+      description: Photo and video library.
+
 - Requesters:
   - Seerr:
       icon: seerr.png

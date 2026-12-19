@@ -1,0 +1,20 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../components/app
+  - ../../components/ml
+  - ../../components/db
+  - ../../components/valkey
+  - "secrets.yaml"
+namespace: "immich"
+namePrefix: "immich-"
+images:
+  - name: "ghcr.io/immich-app/immich-server"
+    newTag: "v3.4.3"
+  - name: "ghcr.io/immich-app/immich-machine-learning"
+    newTag: "v3.4.3"
+configMapGenerator:
+  - name: app-config
+    envs:
+      - "app_config.env"
