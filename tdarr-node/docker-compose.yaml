@@ -14,7 +14,7 @@ services:
       - serverURL=http://192.168.50.6:8266
       - inContainer=true
       - transcodegpuWorkers=2
-      - transcodecpuWorkers=2
+      - transcodecpuWorkers=0
       - healthcheckgpuWorkers=1
       - healthcheckcpuWorkers=1
       - NVIDIA_DRIVER_CAPABILITIES=all
