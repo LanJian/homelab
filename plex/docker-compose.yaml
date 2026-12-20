@@ -1,5 +1,5 @@
 ---
-version: "2.1"
+version: '3.5'
 services:
   plex:
     image: linuxserver/plex:1.43.2
@@ -10,7 +10,16 @@ services:
       - PGID=1000
       - TZ=America/Los_Angeles
       - VERSION=docker
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - NVIDIA_VISIBLE_DEVICES=all
     volumes:
       - ~/services/plex/config:/config
       - /media/black-library:/black-library:ro
     restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
