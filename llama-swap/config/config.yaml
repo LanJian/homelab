@@ -20,10 +20,10 @@ models:
       -m /models/qwen4-35b-a3b/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf
       -ngl 99 --cpu-moe --fit off -ot per_layer_token_embd=CPU
       --load-mode mmap --lazy-mode on
-      # the recipe uses --moe-cache-mib 3800 and -c 131072 (61 tok/s, 11.8 GB VRAM).
-      # lowered here so the autocomplete model fits next to it
-      --moe-cache-mib 1800 --moe-cache-cpu-share 0.95
-      -ctk q8_0 -ctv q8_0 -ub 1024 -c 65536 -fa on
+      # the recipe's card also ran a desktop using 1.9 GB of VRAM.
+      # with the monitor on the iGPU, a larger --moe-cache-mib may fit
+      --moe-cache-mib 3800 --moe-cache-cpu-share 0.95
+      -ctk q8_0 -ctv q8_0 -ub 1024 -c 131072 -fa on
       --spec-type draft-mtp --spec-draft-n-max 2 --spec-draft-n-ubatch 64
       --jinja --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0
 
@@ -46,16 +46,9 @@ models:
     cmd: |
       ${server}
       -m /models/qwen3.5-9b/Qwen3.5-9B-UD-Q4_K_XL.gguf
-      -c 65536 -ctk q8_0 -ctv q8_0
+      # Qwen recommends at least 128K context for thinking mode
+      -c 131072 -ctk q8_0 -ctv q8_0
       --temp 1.0 --top-p 0.95 --top-k 20 --presence-penalty 1.5
-
-  "coder-fim":
-    name: "Qwen2.5-Coder 1.5B (autocomplete)"
-    description: "Fill-in-the-middle completions for the IDE."
-    cmd: |
-      ${server}
-      -m /models/qwen2.5-coder-1.5b/qwen2.5-coder-1.5b-q8_0.gguf
-      -c 8192 -ub 1024 -b 1024 --cache-reuse 256
 
   "embed":
     name: "Qwen3 Embedding 0.6B"
@@ -72,14 +65,14 @@ routing:
     use: group
     settings:
       groups:
-        # one big model at a time; loading one leaves the always-on group alone
+        # one big model at a time
         "chat":
           swap: true
           exclusive: false
           members: ["qwen4-35b", "gemma4-12b", "qwen3.5-9b"]
-        # small models that stay loaded next to whichever chat model is running
+        # runs on the CPU and stays loaded
         "always-on":
           persistent: true
           swap: false
           exclusive: false
-          members: ["coder-fim", "embed"]
+          members: ["embed"]

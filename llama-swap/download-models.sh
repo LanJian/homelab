@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Downloads the GGUF files that config/config.yaml expects (about 52 GB).
+# Downloads the GGUF files that config/config.yaml expects (about 50 GB).
 # Needs the Hugging Face CLI (`pip install -U huggingface_hub`), or run with HF="uvx hf".
 set -euo pipefail
 
@@ -17,9 +17,6 @@ $HF download unsloth/gemma-4-12b-it-GGUF \
 
 $HF download unsloth/Qwen3.5-9B-GGUF Qwen3.5-9B-UD-Q4_K_XL.gguf \
   --local-dir "$MODELS/qwen3.5-9b"
-
-$HF download ggml-org/Qwen2.5-Coder-1.5B-Q8_0-GGUF qwen2.5-coder-1.5b-q8_0.gguf \
-  --local-dir "$MODELS/qwen2.5-coder-1.5b"
 
 $HF download Qwen/Qwen3-Embedding-0.6B-GGUF Qwen3-Embedding-0.6B-Q8_0.gguf \
   --local-dir "$MODELS/qwen3-embedding-0.6b"
