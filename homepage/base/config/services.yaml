@@ -91,6 +91,12 @@
       siteMonitor: https://gitea.lanjian.io
       description: Source control server and package registry.
 
+  - Open WebUI:
+      icon: open-webui.png
+      href: https://ai.lanjian.io
+      siteMonitor: https://ai.lanjian.io
+      description: Local LLM chat.
+
   - Synology NAS:
       icon: synology-dsm.png
       href: http://speranza.local:5000
