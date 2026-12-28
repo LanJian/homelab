@@ -50,6 +50,29 @@ models:
       -c 131072 -ctk q8_0 -ctv q8_0
       --temp 1.0 --top-p 0.95 --top-k 20 --presence-penalty 1.5
 
+  "qwen-image":
+    name: "Qwen-Image 2.1 Turbo"
+    description: "Image generation and photo editing."
+    proxy: "http://127.0.0.1:${PORT}"
+    # sd-server has no /health route; / answers once the model has loaded
+    checkEndpoint: /
+    capabilities:
+      in: [text, image]
+      out: [image]
+    # recipe from the RTX 3060 tests on
+    # https://huggingface.co/DogukanUrker/Qwen-Image-2.1-Turbo-GGUF
+    cmd: |
+      sd-server --listen-ip 127.0.0.1 --listen-port ${PORT}
+      --diffusion-model /models/qwen-image-2.1-turbo/qwen-image-2.1-turbo-Q5_0.gguf
+      --llm /models/qwen-image-2.1-turbo/Qwen3-VL-8B-Instruct-UD-Q4_K_XL.gguf
+      # the text encoder's vision part, needed for photo edits
+      --llm_vision /models/qwen-image-2.1-turbo/mmproj-F16.gguf
+      --vae /models/qwen-image-2.1-turbo/vae/qwen_image_2.1_vae_bf16.safetensors
+      # Turbo's 8-step schedule
+      --sigmas 1.0,0.978453,0.95418,0.926626,0.89508,0.845148,0.704534,0.414568,0.0
+      --steps 8 --cfg-scale 1.0 --sampling-method euler
+      -W 1024 -H 1024 --flash-attn off,diffusion=on --vae-tiling
+
   "embed":
     name: "Qwen3 Embedding 0.6B"
     description: "Embeddings for Open WebUI document search. Runs on the CPU."
@@ -69,7 +92,7 @@ routing:
         "chat":
           swap: true
           exclusive: false
-          members: ["qwen4-35b", "gemma4-12b", "qwen3.5-9b"]
+          members: ["qwen4-35b", "gemma4-12b", "qwen3.5-9b", "qwen-image"]
         # runs on the CPU and stays loaded
         "always-on":
           persistent: true

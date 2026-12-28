@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Downloads the GGUF files that config/config.yaml expects (about 50 GB).
+# Downloads the model files that config/config.yaml expects (about 62 GB).
 # Needs the Hugging Face CLI (`pip install -U huggingface_hub`), or run with HF="uvx hf".
 set -euo pipefail
 
@@ -17,6 +17,16 @@ $HF download unsloth/gemma-4-12b-it-GGUF \
 
 $HF download unsloth/Qwen3.5-9B-GGUF Qwen3.5-9B-UD-Q4_K_XL.gguf \
   --local-dir "$MODELS/qwen3.5-9b"
+
+# Qwen-Image 2.1 Turbo: the diffusion model, the Qwen3-VL-8B text encoder with its
+# vision part (for photo edits), and the VAE
+$HF download DogukanUrker/Qwen-Image-2.1-Turbo-GGUF qwen-image-2.1-turbo-Q5_0.gguf \
+  --local-dir "$MODELS/qwen-image-2.1-turbo"
+$HF download unsloth/Qwen3-VL-8B-Instruct-GGUF \
+  Qwen3-VL-8B-Instruct-UD-Q4_K_XL.gguf mmproj-F16.gguf \
+  --local-dir "$MODELS/qwen-image-2.1-turbo"
+$HF download Comfy-Org/Qwen-Image-2.1 vae/qwen_image_2.1_vae_bf16.safetensors \
+  --local-dir "$MODELS/qwen-image-2.1-turbo"
 
 $HF download Qwen/Qwen3-Embedding-0.6B-GGUF Qwen3-Embedding-0.6B-Q8_0.gguf \
   --local-dir "$MODELS/qwen3-embedding-0.6b"
