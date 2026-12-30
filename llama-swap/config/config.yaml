@@ -36,7 +36,7 @@ models:
       --model-draft /models/gemma-4-12b/MTP/mtp-gemma-4-12b-it-Q8_0.gguf
       --spec-type draft-mtp --spec-draft-n-max 4 --spec-draft-p-min 0.75
       # image input, uses about 0.2 GB more VRAM:
-      # --mmproj /models/gemma-4-12b/mmproj-F16.gguf
+      --mmproj /models/gemma-4-12b/mmproj-F16.gguf
       -c 32768 -ctk q8_0 -ctv q8_0
       --temp 1.0 --top-p 0.95 --top-k 64
 
