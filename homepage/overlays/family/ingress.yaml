@@ -7,10 +7,10 @@ metadata:
   annotations:
     kubernetes.io/ingress.class: traefik-internal
   labels:
-    traffic-type: internal
+    traffic-type: family
 spec:
   entryPoints:
-    - websecure
+    - family
   routes:
     - kind: Rule
       match: Host(`family.lanjian.io`)

@@ -24,6 +24,8 @@ spec:
               containerPort: 80
             - name: https
               containerPort: 443
+            - name: family
+              containerPort: 8443
             - name: dashboard
               containerPort: 8080
             - name: gitea-ssh

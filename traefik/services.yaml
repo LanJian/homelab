@@ -13,6 +13,21 @@ spec:
   selector:
     app: traefik
 ---
+# dedicated entrypoint for family-facing apps
+apiVersion: v1
+kind: Service
+metadata:
+  name: traefik-family-service
+  annotations:
+    metallb.universe.tf/loadBalancerIPs: 192.168.50.7
+spec:
+  type: LoadBalancer
+  ports:
+    - port: 443
+      targetPort: family
+  selector:
+    app: traefik
+---
 apiVersion: v1
 kind: Service
 metadata:

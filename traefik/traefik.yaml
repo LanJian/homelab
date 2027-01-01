@@ -29,6 +29,10 @@ entryPoints:
     address: :443
     http:
       tls: {}
+  family:
+    address: :8443
+    http:
+      tls: {}
   gitea-ssh:
     address: :2222
   tdarr-server:
