@@ -1,0 +1,76 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: homepage-family
+  namespace: homepage
+  labels:
+    app.kubernetes.io/name: homepage-family
+spec:
+  revisionHistoryLimit: 3
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: homepage-family
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: homepage-family
+    spec:
+      # No kubernetes widget here, so no service account token needed.
+      serviceAccountName: default
+      automountServiceAccountToken: false
+      dnsPolicy: "None"
+      dnsConfig:
+        nameservers:
+          - 192.168.50.1
+      enableServiceLinks: true
+      containers:
+        - name: homepage
+          image: "ghcr.io/gethomepage/homepage:latest"
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: "homepage-family-app-config"
+          ports:
+            - name: http
+              containerPort: 3000
+              protocol: TCP
+          volumeMounts:
+            # Shared read-only-ish with the main homepage instance.
+            # Fine on this single-node k3s cluster (local-path is
+            # node-local and ReadWriteOnce allows multiple pods on
+            # the same node).
+            - name: homepage-icons
+              mountPath: /app/public/icons
+            - mountPath: /app/config/bookmarks.yaml
+              name: homepage-family-config
+              subPath: bookmarks.yaml
+            - mountPath: /app/config/docker.yaml
+              name: homepage-family-config
+              subPath: docker.yaml
+            - mountPath: /app/config/kubernetes.yaml
+              name: homepage-family-config
+              subPath: kubernetes.yaml
+            - mountPath: /app/config/services.yaml
+              name: homepage-family-config
+              subPath: services.yaml
+            - mountPath: /app/config/settings.yaml
+              name: homepage-family-config
+              subPath: settings.yaml
+            - mountPath: /app/config/widgets.yaml
+              name: homepage-family-config
+              subPath: widgets.yaml
+            - mountPath: /app/config/logs
+              name: logs
+      volumes:
+        - configMap:
+            name: homepage-family
+          name: homepage-family-config
+        - name: logs
+          emptyDir:
+            {}
+        - name: homepage-icons
+          persistentVolumeClaim:
+            claimName: homepage-icons-pvc

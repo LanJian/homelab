@@ -1,0 +1,27 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# Second, minimal homepage instance for the family.
+# Self-contained on purpose: the base hardcodes resource names and
+# references (configMap volume, allowed-hosts env), so nameSuffix-based
+# overlays break. All resources get explicit -family names instead.
+
+namespace: homepage
+
+resources:
+  - deployment.yaml
+  - service.yaml
+  - ingressroute.yaml
+
+configMapGenerator:
+  - name: homepage-family
+    files:
+      - bookmarks.yaml=config/bookmarks.yaml
+      - docker.yaml=config/docker.yaml
+      - kubernetes.yaml=config/kubernetes.yaml
+      - services.yaml=config/services.yaml
+      - settings.yaml=config/settings.yaml
+      - widgets.yaml=config/widgets.yaml
+  - name: homepage-family-app-config
+    envs:
+      - app_config.env

@@ -1,0 +1,4 @@
+- search:
+    provider: google
+    focus: true
+    target: _blank

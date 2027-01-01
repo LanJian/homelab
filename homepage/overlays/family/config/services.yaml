@@ -1,0 +1,19 @@
+- Media:
+  - Plex:
+      icon: plex.png
+      href: http://192.168.50.50:32400/web
+      siteMonitor: http://192.168.50.50:32400
+      description: Plex media server.
+
+  - Jellyfin:
+      icon: jellyfin.png
+      href: http://192.168.50.50:8096
+      siteMonitor: http://192.168.50.50:8096
+      description: Jellyfin media server.
+
+- Requests:
+  - Seerr:
+      icon: seerr.png
+      href: https://seerr.lanjian.io
+      siteMonitor: https://seerr.lanjian.io
+      description: Media requests.
