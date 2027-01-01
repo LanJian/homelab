@@ -41,12 +41,6 @@ spec:
               mountPath: /app/public/icons
             - name: homepage-images
               mountPath: /app/public/images
-            - mountPath: /app/config/custom.js
-              name: homepage-config
-              subPath: custom.js
-            - mountPath: /app/config/custom.css
-              name: homepage-config
-              subPath: custom.css
             - mountPath: /app/config/bookmarks.yaml
               name: homepage-config
               subPath: bookmarks.yaml
