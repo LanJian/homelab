@@ -9,6 +9,9 @@ spec:
   dnsNames:
     - "lanjian.io"
     - "*.lanjian.io"
+    # wildcards match one label only; this covers
+    # seerr.family.lanjian.io and friends
+    - "*.family.lanjian.io"
   issuerRef:
     name: letsencrypt-production
     kind: ClusterIssuer

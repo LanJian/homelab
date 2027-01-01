@@ -33,7 +33,7 @@ spec:
     - family
   routes:
     - kind: Rule
-      match: Host(`seerr.lanjian.io`)
+      match: Host(`seerr.family.lanjian.io`)
       priority: 10
       services:
         - name: seerr-svc

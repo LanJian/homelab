@@ -9,6 +9,7 @@ spec:
   dnsNames:
     - "lanjian.io"
     - "*.lanjian.io"
+    - "*.family.lanjian.io"
   issuerRef:
     name: letsencrypt-staging
     kind: ClusterIssuer
